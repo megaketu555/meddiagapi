@@ -1,11 +1,14 @@
-# Medical Diagnosis API
+# Medical & Nutrition Analysis API
 
-A Flask-based REST API that uses DSPy with Google's Gemini AI to analyze patient symptoms and provide structured medical diagnoses in JSON format.
+A Flask-based REST API that uses DSPy with Google's Gemini AI to:
+1. Analyze patient symptoms and provide structured medical diagnoses
+2. Analyze food images for nutritional information
 
 ## Features
 
 - 🤖 **AI-Powered Diagnosis**: Uses Google's Gemini 2.5 Flash via DSPy 3.0
-- 📊 **Structured Output**: Returns JSON with condition, severity, confidence, and recommendations
+- 🍎 **Food Image Analysis**: Multimodal AI to analyze food photos for nutritional value
+- 📊 **Structured Output**: Returns JSON with detailed information
 - ✅ **Input Validation**: Comprehensive error handling and data validation
 - 🔒 **Secure**: API key management through environment variables
 - 📝 **Logging**: Full request/response logging for debugging
@@ -83,6 +86,45 @@ Analyzes patient symptoms and returns diagnosis
 }
 ```
 
+### POST /analyze-food
+Analyzes a food image for nutritional information
+
+**Option 1 - File Upload (multipart/form-data):**
+```bash
+curl -X POST -F "image=@food.jpg" http://localhost:5000/analyze-food
+```
+
+**Option 2 - Base64 (JSON):**
+```json
+{
+  "image_base64": "BASE64_ENCODED_IMAGE_DATA"
+}
+```
+
+**Response:**
+```json
+{
+  "status": "success",
+  "nutrition": {
+    "food_name": "Apple",
+    "serving_size": "1 medium apple (approx. 182g)",
+    "calories": 95,
+    "protein_grams": 0.5,
+    "carbohydrates_grams": 25.0,
+    "fat_grams": 0.3,
+    "fiber_grams": 4.4,
+    "sugar_grams": 19.0,
+    "sodium_mg": 2.0,
+    "key_vitamins": ["Vitamin C", "Vitamin K", "Vitamin B6"],
+    "key_minerals": ["Potassium", "Copper", "Manganese"],
+    "health_benefits": [...],
+    "dietary_considerations": [...],
+    "confidence": "High",
+    "disclaimer": "..."
+  }
+}
+```
+
 ## Technology Stack
 
 - **Backend**: Flask (Python web framework)
@@ -102,9 +144,14 @@ medical-diagnosis-api/
 └── replit.md          # Project documentation
 ```
 
-## Medical Disclaimer
+## Disclaimers
+
+### Medical Disclaimer
 
 ⚠️ **Important**: This API provides AI-generated medical assessments and is NOT a substitute for professional medical advice, diagnosis, or treatment. Users should always consult qualified healthcare providers for medical concerns.
+
+### Nutritional Disclaimer
+⚠️ **Important**: Nutritional values are AI-estimated based on visual analysis and may vary significantly. For precise nutritional information, consult food labels or a registered dietitian.
 
 ## License
 
